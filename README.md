@@ -51,7 +51,7 @@ function parseLicenses(licensesBuffer, metadataText) {
 	return licenses;
 }
 
-async function loadAndParseLicenses(licensesUrl, metadataUrl) {
+async function fetchAndParseLicenses(licensesUrl, metadataUrl) {
 	try {
 		const licenseFilePromise = fetch(licensesUrl).then(res => {
 			if (!res.ok) throw new Error(`Failed to load ${licensesUrl}`);
@@ -78,9 +78,21 @@ async function loadAndParseLicenses(licensesUrl, metadataUrl) {
 	}
 }
 
-// --- --- ---
-// Call the example function with the paths to your files
-// loadAndParseLicenses('path/to/licenses.txt', 'path/to/metadata.txt');
+// fetchAndParseLicenses('path/to/licenses.txt', 'path/to/metadata.txt');
+
+```
+or use node alternatively
+
+```javascript
+
+import { readFileSync } from 'fs';
+
+function readAndParseLicensesSync(licensesPath, metadataPath) {
+	const licensesBuffer = readFileSync(licensesPath); // Returns a Buffer by default
+	const metadataText = readFileSync(metadataPath, 'utf8'); // Returns a string
+	const licenses = parseLicenses(licensesBuffer, metadataText);
+	return licenses;
+}
 
 ```
 
