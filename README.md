@@ -6,7 +6,9 @@ A quick method for extracting Android OSS licenses to custom display, instead of
 
 Use the [OSS Licenses Gradle Plugin](https://github.com/google/play-services-plugins/tree/main/oss-licenses-plugin) to gather the license data.
 
-1.  **Add the OSS-licenses-plugin** to your Android project by following the official setup instructions.
+1.  **Add the OSS-licenses-plugin** to your Android project.
+	*   **Important:** You must use version **`0.10.9`**. Version `0.10.10` (and potentially newer versions) does not work.
+	*   Check your root `build.gradle` (or `libs.versions.toml`) to ensure the version is pinned to `0.10.9`.
 
 2.  **Build a release APK**. The plugin only generates license files during a release build.
 	```bash
@@ -84,7 +86,6 @@ async function fetchAndParseLicenses(licensesUrl, metadataUrl) {
 or use node alternatively
 
 ```javascript
-
 import { readFileSync } from 'fs';
 
 function readAndParseLicensesSync(licensesPath, metadataPath) {
@@ -93,7 +94,6 @@ function readAndParseLicensesSync(licensesPath, metadataPath) {
 	const licenses = parseLicenses(licensesBuffer, metadataText);
 	return licenses;
 }
-
 ```
 
-Otherwise you can parse and use the licenses in the language and the way you most like.
+Otherwise you can parse and use the licenses in the language and the way you like most.
